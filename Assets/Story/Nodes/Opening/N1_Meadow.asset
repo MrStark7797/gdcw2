@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e585f83142f64e543b345f230b4faca2, type: 3}
+  m_Name: N1_Meadow
+  m_EditorClassIdentifier: 
+  speaker: 
+  text: "Morning in the meadow. A Frog hops out from the reeds, grinning. \u201CYou're
+    the Mouse who lives on the dry ground? I'd love to know a friend like you.\u201D"
+  act: 1
+  isEnding: 0
+  onEnter: []
+  choices:
+  - label: Greet him warmly.
+    target: {fileID: 11400000, guid: e96812dd49539d54b84de035f409db77, type: 2}
+    conditions: []
+    effects:
+    - key: trust
+      op: 1
+      value: 1
+    showWhenLocked: 1
+    lockedHint: 
+  - label: Keep your distance.
+    target: {fileID: 11400000, guid: e96812dd49539d54b84de035f409db77, type: 2}
+    conditions: []
+    effects:
+    - key: suspicion
+      op: 1
+      value: 1
+    showWhenLocked: 1
+    lockedHint: 

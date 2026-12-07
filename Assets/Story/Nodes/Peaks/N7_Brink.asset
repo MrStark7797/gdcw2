@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e585f83142f64e543b345f230b4faca2, type: 3}
+  m_Name: N7_Brink
+  m_EditorClassIdentifier: 
+  speaker: 
+  text: At the water's edge the Frog laughs and leaps in.
+  act: 1
+  isEnding: 0
+  onEnter: []
+  choices:
+  - label: Gnaw at the cord.
+    target: {fileID: 11400000, guid: 72062e5d8863a604192da5f1aa85c144, type: 2}
+    conditions:
+    - key: cordTied
+      cmp: 0
+      value: 1
+    effects: []
+    showWhenLocked: 0
+    lockedHint: 
+  - label: Call out for help.
+    target: {fileID: 11400000, guid: 72062e5d8863a604192da5f1aa85c144, type: 2}
+    conditions:
+    - key: cordTied
+      cmp: 0
+      value: 1
+    effects:
+    - key: hawkAwareness
+      op: 1
+      value: 2
+    showWhenLocked: 0
+    lockedHint: 
+  - label: Hold on and hope.
+    target: {fileID: 11400000, guid: 51bc93fb1565a254d8165a897d6f73ea, type: 2}
+    conditions:
+    - key: cordTied
+      cmp: 0
+      value: 1
+    effects: []
+    showWhenLocked: 0
+    lockedHint: 
+  - label: Watch from the bank.
+    target: {fileID: 11400000, guid: 51bc93fb1565a254d8165a897d6f73ea, type: 2}
+    conditions:
+    - key: cordTied
+      cmp: 0
+      value: 0
+    effects: []
+    showWhenLocked: 0
+    lockedHint: 
+  - label: Shout a warning to the Frog.
+    target: {fileID: 11400000, guid: 51bc93fb1565a254d8165a897d6f73ea, type: 2}
+    conditions:
+    - key: cordTied
+      cmp: 0
+      value: 0
+    effects:
+    - key: trust
+      op: 1
+      value: 1
+    showWhenLocked: 0
+    lockedHint: 

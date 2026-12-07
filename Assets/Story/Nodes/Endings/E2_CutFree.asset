@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e585f83142f64e543b345f230b4faca2, type: 3}
+  m_Name: E2_CutFree
+  m_EditorClassIdentifier: 
+  speaker: 
+  text: You escape. The Hawk carries off the Frog alone, and the meadow is quiet.
+  act: 1
+  isEnding: 1
+  onEnter: []
+  choices:
+  - label: Play again.
+    target: {fileID: 11400000, guid: b62306d5d666a9942ae72ee13aec0bb0, type: 2}
+    conditions: []
+    effects: []
+    showWhenLocked: 1
+    lockedHint: 

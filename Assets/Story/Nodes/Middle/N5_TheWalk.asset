@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e585f83142f64e543b345f230b4faca2, type: 3}
+  m_Name: N5_TheWalk
+  m_EditorClassIdentifier: 
+  speaker: 
+  text: Tied foot to foot, you follow the Frog across the meadow. Every step drags
+    you nearer the pool.
+  act: 1
+  isEnding: 0
+  onEnter: []
+  choices:
+  - label: Follow along.
+    target: {fileID: 11400000, guid: c885d63be5a8d994fbbc463ad9045abc, type: 2}
+    conditions: []
+    effects:
+    - key: trust
+      op: 1
+      value: 1
+    showWhenLocked: 1
+    lockedHint: 
+  - label: Tug back.
+    target: {fileID: 11400000, guid: c885d63be5a8d994fbbc463ad9045abc, type: 2}
+    conditions: []
+    effects:
+    - key: hawkAwareness
+      op: 1
+      value: 1
+    - key: suspicion
+      op: 1
+      value: 1
+    showWhenLocked: 1
+    lockedHint: 

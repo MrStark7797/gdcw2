@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e585f83142f64e543b345f230b4faca2, type: 3}
+  m_Name: N4_CordOffer
+  m_EditorClassIdentifier: 
+  speaker: 
+  text: "\u201CLet's tie our feet together,\u201D says the Frog, holding a length
+    of cord. \u201CThen we'll never lose each other.\u201D"
+  act: 1
+  isEnding: 0
+  onEnter: []
+  choices:
+  - label: Accept.
+    target: {fileID: 11400000, guid: b0ddbd6dee2343e488ab3b2db124cf12, type: 2}
+    conditions: []
+    effects:
+    - key: cordTied
+      op: 0
+      value: 1
+    showWhenLocked: 1
+    lockedHint: 
+  - label: Bargain for a loose knot.
+    target: {fileID: 11400000, guid: b0ddbd6dee2343e488ab3b2db124cf12, type: 2}
+    conditions:
+    - key: trust
+      cmp: 2
+      value: 1
+    effects:
+    - key: cordTied
+      op: 0
+      value: 1
+    - key: knotLoose
+      op: 0
+      value: 1
+    showWhenLocked: 1
+    lockedHint: You don't trust him enough to ask.
+  - label: Pretend to accept, and start chewing in secret.
+    target: {fileID: 11400000, guid: b0ddbd6dee2343e488ab3b2db124cf12, type: 2}
+    conditions:
+    - key: suspicion
+      cmp: 2
+      value: 2
+    effects:
+    - key: cordTied
+      op: 0
+      value: 1
+    - key: gnaw
+      op: 1
+      value: 1
+    showWhenLocked: 1
+    lockedHint: You haven't noticed enough to try this.
+  - label: Refuse.
+    target: {fileID: 11400000, guid: 97c6462e3167b3c4186eb151386cd099, type: 2}
+    conditions:
+    - key: suspicion
+      cmp: 2
+      value: 1
+    effects: []
+    showWhenLocked: 1
+    lockedHint: You feel too fond of him to say no.
