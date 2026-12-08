@@ -10,4 +10,5 @@ public class StoryNode : ScriptableObject
     public bool isEnding;
     public List<Effect> onEnter = new List<Effect>();
     public List<Choice> choices = new List<Choice>();
+	public string waitForTrigger;
 }
