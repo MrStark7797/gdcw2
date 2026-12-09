@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class StoryUI : MonoBehaviour
@@ -11,6 +12,7 @@ public class StoryUI : MonoBehaviour
 	public Transform choiceContainer;
 	public Button choiceButtonPrefab;
 	public TMP_Text debugText;
+	public string titleScene = "Title";
 
 	readonly List<GameObject> spawned = new List<GameObject>();
 
@@ -31,6 +33,11 @@ public class StoryUI : MonoBehaviour
 		if (panel != null) panel.SetActive(false);
 	}
 
+	void GoToTitle()
+	{
+		SceneManager.LoadScene(titleScene);
+	}
+
 	void Show(StoryNode node, List<ChoiceView> choices)
 	{
 		if (panel != null) panel.SetActive(true);
@@ -39,28 +46,44 @@ public class StoryUI : MonoBehaviour
 		foreach (var go in spawned) Destroy(go);
 		spawned.Clear();
 
+		if (node.isEnding)
+		{
+			if (choices.Count == 0)
+				SpawnButton("Play again", GoToTitle);
+			else
+				foreach (var cv in choices)
+					SpawnButton(cv.choice.label, GoToTitle);
+			UpdateDebug();
+			return;
+		}
+
 		foreach (var cv in choices)
 		{
-			var btn = Instantiate(choiceButtonPrefab, choiceContainer, false);
-			btn.transform.localScale = Vector3.one;
-			var label = btn.GetComponentInChildren<TMP_Text>();
-
+			var captured = cv.choice;
 			if (cv.open)
 			{
-				label.text = cv.choice.label;
-				var captured = cv.choice;
-				btn.onClick.AddListener(() => engine.Choose(captured));
+				SpawnButton(captured.label, () => engine.Choose(captured));
 			}
 			else
 			{
-				string hint = string.IsNullOrEmpty(cv.choice.lockedHint) ? "Locked" : cv.choice.lockedHint;
-				label.text = cv.choice.label + "  [" + hint + "]";
+				string hint = string.IsNullOrEmpty(captured.lockedHint) ? "Locked" : captured.lockedHint;
+				var btn = SpawnButton(captured.label + "  [" + hint + "]", null);
 				btn.interactable = false;
 			}
-			spawned.Add(btn.gameObject);
 		}
 
 		UpdateDebug();
+	}
+
+	Button SpawnButton(string text, UnityEngine.Events.UnityAction onClick)
+	{
+		var btn = Instantiate(choiceButtonPrefab, choiceContainer, false);
+		btn.transform.localScale = Vector3.one;
+		var label = btn.GetComponentInChildren<TMP_Text>();
+		label.text = text;
+		if (onClick != null) btn.onClick.AddListener(onClick);
+		spawned.Add(btn.gameObject);
+		return btn;
 	}
 
 	void UpdateDebug()

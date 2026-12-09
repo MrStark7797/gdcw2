@@ -460,6 +460,37 @@ MonoBehaviour:
   minX: 0.011414528
   maxX: 21.310585
   fixedY: 0
+--- !u!1 &603150204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 603150205}
+  m_Layer: 0
+  m_Name: PondCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &603150205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603150204}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 21.321999, y: -1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &609819003
 GameObject:
   m_ObjectHideFlags: 0
@@ -471,6 +502,8 @@ GameObject:
   - component: {fileID: 609819006}
   - component: {fileID: 609819005}
   - component: {fileID: 609819004}
+  - component: {fileID: 609819008}
+  - component: {fileID: 609819007}
   m_Layer: 0
   m_Name: Director
   m_TagString: Untagged
@@ -536,6 +569,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &609819007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 609819003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55512681382448c37bae9ca527a7a3be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  engine: {fileID: 1498948158}
+  strikeNode: {fileID: 11400000, guid: 51bc93fb1565a254d8165a897d6f73ea, type: 2}
+  mouse: {fileID: 826252975}
+  frog: {fileID: 1274923445}
+  shadowSprite: {fileID: 21300000, guid: 92c1a34f377b9429581d7e6f07f0042e, type: 3}
+  swoopTime: 1.4
+  liftTime: 3
+  liftAccel: 5
+  shadowWidth: 8
+  dangleGap: 1.4
+--- !u!114 &609819008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 609819003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4a1adf4a3d8ee162be1930bef6dd3a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  engine: {fileID: 1498948158}
+  struggleNode: {fileID: 11400000, guid: 72062e5d8863a604192da5f1aa85c144, type: 2}
+  mouse: {fileID: 826252975}
+  frog: {fileID: 1274923445}
+  pondCenter: {fileID: 603150205}
+  pullSpeed: 2.4
+  mouseOffsetX: 1.4
+  bobAmount: 0.06
+  bobSpeed: 3
+  waterRadius: 2.5
+  waterTint: {r: 0.65, g: 0.85, b: 1, a: 1}
 --- !u!1 &704280562
 GameObject:
   m_ObjectHideFlags: 0
@@ -1314,6 +1392,7 @@ MonoBehaviour:
   choiceContainer: {fileID: 972666700}
   choiceButtonPrefab: {fileID: 7178212793797324484, guid: f8108fc1e35d10d4ebec72f1ae1fdb06, type: 3}
   debugText: {fileID: 0}
+  titleScene: Title
 --- !u!1 &1274923442
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,3 +1830,4 @@ SceneRoots:
   - {fileID: 1951601506}
   - {fileID: 609819006}
   - {fileID: 126984049}
+  - {fileID: 603150205}
