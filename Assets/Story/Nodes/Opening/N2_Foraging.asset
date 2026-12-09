@@ -36,3 +36,4 @@ MonoBehaviour:
       value: 1
     showWhenLocked: 1
     lockedHint: 
+  waitForTrigger: seeds

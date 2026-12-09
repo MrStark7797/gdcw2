@@ -82,6 +82,7 @@ public class StoryEngine : MonoBehaviour
 
 	public void Interrupt(StoryNode node)
 	{
+		pending = null;
 		GoTo(node);
 	}
 }
