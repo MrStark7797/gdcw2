@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 8915174004329568897}
   - component: {fileID: 7178212793797324484}
   - component: {fileID: -1551821858555680772}
+  - component: {fileID: -3629410079297642169}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -172,7 +173,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -150}
-  m_SizeDelta: {x: 300, y: 40}
+  m_SizeDelta: {x: 300, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &457794458592801087
 CanvasRenderer:
@@ -276,3 +277,17 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &-3629410079297642169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6947255905285013734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f276165e4ec162af08caed91d0f75474, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clip: {fileID: 8300000, guid: 747e93912bc5ae3f78859fb3136c5ab0, type: 3}
+  volume: 0.8

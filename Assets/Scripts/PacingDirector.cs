@@ -56,8 +56,7 @@ public class PacingDirector : MonoBehaviour
 		int a = engine.State.Get("hawkAwareness");
 		if (a == 0) { shadowFired = false; strikeFired = false; }
 
-		if (!Running || PanelOpen) return;
-
+		if (!Running || PanelOpen || SkillCheckManager.Busy) return;
 		timer += Time.deltaTime;
 		if (timer >= secondsPerTick)
 		{

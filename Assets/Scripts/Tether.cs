@@ -14,7 +14,10 @@ public class Tether : MonoBehaviour
 	public float gnawReach = 2.5f;
 	public float secondsPerGnaw = 0.8f;
 	public int gnawToCut = 3;
-
+	public float Limit
+	{
+		get { return maxLength + (engine.State.Get("knotLoose") == 1 ? looseBonus : 0f); }
+	}
 	public Color slackColor = new Color(0.82f, 0.68f, 0.42f);
 	public Color tautColor = new Color(0.85f, 0.25f, 0.2f);
 
@@ -45,11 +48,6 @@ public class Tether : MonoBehaviour
 	bool PanelOpen
 	{
 		get { return mover != null && mover.panel != null && mover.panel.activeSelf; }
-	}
-
-	float Limit
-	{
-		get { return maxLength + (engine.State.Get("knotLoose") == 1 ? looseBonus : 0f); }
 	}
 
 	void LateUpdate()

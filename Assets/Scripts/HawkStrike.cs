@@ -17,7 +17,7 @@ public class HawkStrike : MonoBehaviour
 	public float dangleGap = 1.4f;
 
 	SpriteRenderer shadow;
-	bool running, takeMouse;
+	bool running, takeMouse, waiting;
 	float t;
 	Vector2 frogStart;
 
@@ -42,7 +42,11 @@ public class HawkStrike : MonoBehaviour
 	void OnNode(StoryNode node, List<ChoiceView> choices)
 	{
 		if (node != strikeNode || running) return;
+		waiting = true;
+	}
 
+	void BeginStrike()
+	{
 		running = true;
 		t = 0f;
 		takeMouse = engine.State.Get("cordTied") == 1 && engine.State.Get("cordCut") == 0;
@@ -55,6 +59,12 @@ public class HawkStrike : MonoBehaviour
 
 	void LateUpdate()
 	{
+		if (waiting && !SkillCheckManager.Busy)
+		{
+			waiting = false;
+			BeginStrike();
+		}
+
 		if (!running) return;
 		t += Time.deltaTime;
 
